@@ -2,12 +2,16 @@
 
 [![CI](https://github.com/cyson21/stockrush/actions/workflows/ci.yml/badge.svg)](https://github.com/cyson21/stockrush/actions/workflows/ci.yml)
 
-주문·재고·결제를 별도 서비스로 나눈 Spring Boot 쇼핑몰 백엔드입니다. 결제 승인에 실패하면 주문을 취소하고, 이미 취소된 주문에 승인이 늦게 도착하면 주문 상태를 그대로 둡니다. 주문 상태를 바꿀 때 후속 이벤트가 있으면 같은 트랜잭션에서 Outbox 테이블에 먼저 저장합니다. 발행에 실패하면 재시도 시각을 기록하고, 재시도 한도에 도달하면 실패 상태(`FAILED`)로 남깁니다.
+주문·재고·결제를 별도 서비스로 나눈 Spring Boot 쇼핑몰 백엔드입니다. 결제 승인에 실패하면 주문을 취소합니다. 취소한 뒤에 승인 결과가 도착해도 주문을 다시 확정하지 않습니다.
 
-- **늦게 도착한 결제 승인** — 취소된 주문에 결제 승인 이벤트를 전달해도 취소 상태를 유지하는지 확인합니다. [주문 상태 변경 코드](services/order-service/src/main/java/com/stockrush/order/application/OrderSagaEventHandler.java) · [취소된 주문에 결제 승인이 도착하는 테스트](services/order-service/src/test/java/com/stockrush/order/application/OrderSagaEventHandlerIntegrationTest.java)
-- **이벤트 발행 실패** — 테스트용 발행기에서 오류가 발생하도록 만들어, 다음 재시도 시각이 저장되고 재시도 한도에 도달하면 실패 상태로 남는지 확인합니다. 별도로 로컬 Docker Compose에서 Kafka 브로커 한 개를 일시 중단했다가 재개했을 때 주문이 확정되고 이번 실행에서 추가된 발행 대기 이벤트가 모두 처리된 결과를 기록했습니다. [이벤트 발행 실패 및 재시도 테스트](services/order-service/src/test/java/com/stockrush/order/infra/outbox/OutboxRelayServiceIntegrationTest.java) · [로컬 Kafka 중단·복구 기록](docs/runbooks/local-e2e.md#kafka-outage-recovery)
+주문 상태를 바꿀 때 다른 서비스에 전달할 이벤트도 같은 DB 트랜잭션에서 Outbox 테이블에 먼저 저장합니다. Kafka로 보내는 데 실패하면 다음 시도 시각을 기록합니다. 재시도 한도에 도달하면 실패 상태(`FAILED`)로 남겨 조회할 수 있게 했습니다.
 
-결제와 출고는 실제 외부 시스템에 연결하지 않고 내부에서 흉내 냅니다. Kafka 복구 기록은 로컬 브로커 한 개를 일시 중단했다가 재개한 경우에 한정됩니다.
+[로컬 데모 실행](#실행) · [서비스별 테스트 구성](docs/test-strategy.md)
+
+- **취소 뒤에 도착한 결제 승인** — 취소된 주문에 결제 승인 이벤트를 보내도 상태가 바뀌지 않는지 확인합니다. [주문 상태 변경 코드](services/order-service/src/main/java/com/stockrush/order/application/OrderSagaEventHandler.java) · [취소된 주문에 결제 승인이 도착하는 테스트](services/order-service/src/test/java/com/stockrush/order/application/OrderSagaEventHandlerIntegrationTest.java)
+- **이벤트를 보내지 못했을 때** — 테스트용 발행기에 오류를 내서 다음 시도 시각이 기록되는지, 재시도 한도에 도달하면 실패 상태가 남는지 확인합니다. [Outbox 발행 코드](services/order-service/src/main/java/com/stockrush/order/infra/outbox/OutboxRelayService.java) · [이벤트 발행 실패 및 재시도 테스트](services/order-service/src/test/java/com/stockrush/order/infra/outbox/OutboxRelayServiceIntegrationTest.java)
+
+결제와 출고는 테스트용으로 재현합니다. Kafka 복구는 로컬 Docker Compose에서 브로커 한 개를 멈췄다가 재개하는 방식으로 확인했습니다. 재개 후 주문이 확정됐고, 그 실행에서 쌓인 발행 대기 이벤트가 모두 처리됐습니다. [로컬 Kafka 중단·복구 기록](docs/runbooks/local-e2e.md#kafka-outage-recovery)
 
 ## 풀려던 문제
 
