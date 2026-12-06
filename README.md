@@ -63,13 +63,7 @@ Kafka로 이벤트를 보내지 못하면 다음 시도 시각을 기록합니�
 - 코드: [주문과 이벤트를 함께 저장하는 코드](services/order-service/src/main/java/com/stockrush/order/application/PersistentCreateOrderService.java) - 주문과 Outbox를 한 트랜잭션에 저장합니다.
 - 테스트: [주문 중복 저장 방지 테스트](services/order-service/src/test/java/com/stockrush/order/infra/persistence/PersistentCreateOrderServiceIntegrationTest.java) - 중복 키가 들어왔을 때 PostgreSQL에 무엇이 남는지 확인합니다.
 
-### 해 보지 않은 것
-
-- 결제와 출고는 내부 시뮬레이션입니다. 실제 PG나 물류 시스템과는 연동하지 않았습니다.
-- 로컬에서 정해진 시나리오만 돌려 봤습니다. 대규모 트래픽, 처리량, 지연 시간은 재지 않았습니다.
-- Kafka는 로컬 브로커 한 개를 일시 중단했다가 재개하는 경우만 확인했습니다. 여러 브로커의 장애나 장시간 중단은 검증하지 않았습니다.
-- 관리자 재처리 이력은 DB에 기록하지만, 조직 차원의 승인·감사 절차는 구현하지 않았습니다.
-- kind를 이용한 Kubernetes 구성은 로컬에서 재현하기 위한 것입니다. 운영 Kubernetes에서 실행한 것은 아닙니다.
+로컬 테스트에서는 Kafka 브로커 한 개를 멈췄다가 다시 시작했습니다. 결제와 출고는 모의 처리이며, Kubernetes는 kind에서 재현했습니다. 관리자 재처리 이력은 DB에 남기며, 조직의 승인·감사 절차와는 별개입니다.
 
 ## 실행
 
