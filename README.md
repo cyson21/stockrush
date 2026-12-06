@@ -14,14 +14,9 @@
 
 외부 요청은 Gateway에서 인증과 권한을 확인한 뒤 주문, 재고, 결제 서비스로 전달합니다. 각 서비스는 상태 변경과 함께 후속 이벤트를 저장하고, Kafka를 통해 출고·프로모션·조회용 데이터 처리에 필요한 이벤트를 전달합니다. 서비스마다 PostgreSQL 스키마를 두고 Flyway로 관리합니다.
 
-```text
-Client -> Gateway (OIDC/JWT, role, ownership)
-       -> Order ---- Saga state + Outbox ---- Kafka
-       -> Inventory reservation + Outbox --- Kafka
-       -> Payment authorization + Outbox --- Kafka
-Kafka  -> Fulfillment / Promotion / Read Model
-각 서비스 -> PostgreSQL service schema + Flyway
-```
+![StockRush 구조도: 실선은 클라이언트에서 Gateway를 거쳐 주문·재고·결제 서비스로 가는 HTTP 요청을, 점선은 각 서비스가 DB에 저장한 이벤트가 Kafka를 거쳐 출고·프로모션·조회 모델로 전달되는 흐름을 나타냅니다.](docs/assets/stockrush-architecture.svg)
+
+**실선**은 사용자가 보낸 요청, **점선**은 각 서비스가 저장한 처리 결과가 Kafka를 통해 다른 서비스로 전달되는 흐름입니다.
 
 - 외부 요청은 모두 Gateway로 들어옵니다. 내부 서비스에는 인증된 사용자와 역할, 요청을 추적할 ID를 넘깁니다.
 
