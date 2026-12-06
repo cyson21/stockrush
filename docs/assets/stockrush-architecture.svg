@@ -25,7 +25,7 @@ text{font-family:'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Ne
 <rect x="526" y="208" width="212" height="71" rx="15" fill="#ffffff" stroke="#d9e2ee"/><text x="542" y="237" class="node">결제</text><text x="542" y="261" class="sub">결제 승인 · Outbox</text>
 <rect x="62" y="313" width="676" height="62" rx="15" fill="#e0f5ef" stroke="#abdcd2"/>
 <text x="82" y="351" class="band">Apache Kafka</text>
-<text x="255" y="351" class="bandsub">DB에 저장된 이벤트를 발행하고 후속 서비스에 전달</text>
+<text x="255" y="351" class="bandsub">발행 작업이 보낸 이벤트를 후속 서비스에 전달</text>
 <rect x="62" y="410" width="212" height="71" rx="15" fill="#ffffff" stroke="#d9e2ee"/><text x="78" y="439" class="node">출고</text><text x="78" y="463" class="sub">출고 처리</text>
 <rect x="294" y="410" width="212" height="71" rx="15" fill="#ffffff" stroke="#d9e2ee"/><text x="310" y="439" class="node">프로모션</text><text x="310" y="463" class="sub">프로모션 처리</text>
 <rect x="526" y="410" width="212" height="71" rx="15" fill="#ffffff" stroke="#d9e2ee"/><text x="542" y="439" class="node">조회 모델</text><text x="542" y="463" class="sub">조회용 데이터 갱신</text>
