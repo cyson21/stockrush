@@ -1,0 +1,55 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Java
+target/
+build/
+.gradle/
+out/
+*.class
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Docker and local runtime data
+.docker/
+tmp/
+data/
+.worktrees/
+.dev-rag/
+
+# Private local docs and agent run records
+.ai-runs/
+docs/internal/
+docs/superpowers/
+docs/reviews/
+docs/portfolio/interview-guide.md
+docs/portfolio-interview-guide.md
+docs/next-agent-bootstrap.md
+docs/project-tracking.md
+TODO.md
+
+# Agent-local rule files
+GEMINI.md
+CLAUDE.md

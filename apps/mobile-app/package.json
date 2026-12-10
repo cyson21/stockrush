@@ -1,0 +1,74 @@
+{
+  "name": "stockrush-mobile-app",
+  "version": "0.0.1",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "smoke:preflight": "node scripts/smoke-preflight.mjs",
+    "smoke:evidence": "node scripts/collect-smoke-evidence.mjs",
+    "smoke:android:e2e": "node scripts/android-uiautomator-smoke.mjs",
+    "test": "node --test scripts/dependency-compatibility.test.mjs && jest --runInBand",
+    "verify:lock": "node scripts/verify-dependency-lock.mjs",
+    "test:lock-policy": "node --test scripts/dependency-lock-policy.test.mjs",
+    "test:dependency-compatibility": "node --test scripts/dependency-compatibility.test.mjs",
+    "test:smoke-runner": "node --test scripts/android-uiautomator-smoke.test.mjs",
+    "test:scaffold": "node scripts/validate-scaffold.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "expo": "~54.0.34",
+    "expo-secure-store": "~15.0.8",
+    "expo-status-bar": "~3.0.9",
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.1.0",
+    "jest-expo": "~54.0.13",
+    "react-test-renderer": "19.1.0",
+    "typescript": "~5.9.2"
+  },
+  "overrides": {
+    "shell-quote": "1.11.0",
+    "tar": "7.5.21",
+    "postcss": "8.5.18",
+    "js-yaml@3": "3.15.2",
+    "js-yaml@4": "4.3.2",
+    "brace-expansion@1": "2.1.6",
+    "brace-expansion@2": "2.1.6",
+    "brace-expansion@5": "5.0.11",
+    "undici": "6.28.1",
+    "compression": "1.8.2",
+    "source-map-js": "1.2.2",
+    "@react-native/dev-middleware": {
+      "ws": "6.2.4"
+    },
+    "@expo/cli": {
+      "ws": "8.21.0"
+    },
+    "jsdom": {
+      "ws": "8.21.0"
+    },
+    "react-native": {
+      "ws": "6.2.4"
+    },
+    "metro": {
+      ".": "0.83.8",
+      "ws": "7.5.11"
+    },
+    "react-devtools-core": {
+      "ws": "7.5.11"
+    },
+    "@expo/plist": {
+      "@xmldom/xmldom": "0.8.15"
+    }
+  },
+  "jest": {
+    "preset": "jest-expo"
+  }
+}

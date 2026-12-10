@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="548" viewBox="0 0 800 548" role="img" aria-labelledby="title desc">
+<title id="title">StockRush 시스템 구조</title>
+<desc id="desc">외부 HTTP 요청은 Gateway에서 인증된 뒤 주문, 재고, 결제 서비스로 전달됩니다. 각 서비스가 데이터베이스에 먼저 저장한 이벤트는 Kafka로 발행되며, 출고, 프로모션, 조회 모델에서 처리합니다.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="#79c0ff"/></marker>
+<marker id="teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" fill="#56d4b0"/></marker>
+</defs>
+<style>
+text{font-family:'Pretendard','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif} .title{font-size:29px;font-weight:750;fill:#f0f6fc}.node{font-size:21px;font-weight:750;fill:#e6edf3}.sub{font-size:16px;font-weight:550;fill:#b1bac4}.label{font-size:15px;font-weight:750;fill:#b1bac4}.band{font-size:20px;font-weight:750;fill:#7ee7ca}.bandsub{font-size:16px;font-weight:550;fill:#abdccc}.http,.evt{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.http{stroke:#79c0ff}.evt{stroke:#56d4b0;stroke-dasharray:5 5}
+</style>
+<rect x="1" y="1" width="798" height="546" rx="25" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<text x="36" y="50" class="title">StockRush 시스템 구조</text>
+<path class="http" d="M502 44h27"/><text x="537" y="49" class="label">HTTP 요청</text>
+<path class="evt" d="M634 44h27"/><text x="669" y="49" class="label">Kafka 이벤트</text>
+<path d="M36 71h728" stroke="#30363d"/>
+<path class="http" d="M268 123h38" marker-end="url(#blue)"/>
+<path class="http" d="M400 159v26M168 185h464"/>
+<path class="http" d="M168 185v22" marker-end="url(#blue)"/><path class="evt" d="M168 280v32" marker-end="url(#teal)"/><path class="evt" d="M168 375v34" marker-end="url(#teal)"/>
+<path class="http" d="M400 185v22" marker-end="url(#blue)"/><path class="evt" d="M400 280v32" marker-end="url(#teal)"/><path class="evt" d="M400 375v34" marker-end="url(#teal)"/>
+<path class="http" d="M632 185v22" marker-end="url(#blue)"/><path class="evt" d="M632 280v32" marker-end="url(#teal)"/><path class="evt" d="M632 375v34" marker-end="url(#teal)"/>
+<rect x="90" y="88" width="178" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="106" y="117" class="node">클라이언트</text><text x="106" y="141" class="sub">외부 HTTP 요청</text>
+<rect x="307" y="88" width="278" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="323" y="117" class="node">API Gateway</text><text x="323" y="141" class="sub">OIDC/JWT · 역할·소유권 확인</text>
+<rect x="62" y="208" width="212" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="78" y="237" class="node">주문</text><text x="78" y="261" class="sub">주문 상태 · Outbox</text>
+<rect x="294" y="208" width="212" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="310" y="237" class="node">재고</text><text x="310" y="261" class="sub">재고 예약 · Outbox</text>
+<rect x="526" y="208" width="212" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="542" y="237" class="node">결제</text><text x="542" y="261" class="sub">결제 승인 · Outbox</text>
+<rect x="62" y="313" width="676" height="62" rx="15" fill="#122a28" stroke="#2d5c52"/>
+<text x="82" y="351" class="band">Apache Kafka</text>
+<text x="255" y="351" class="bandsub">발행 작업이 보낸 이벤트를 후속 서비스에 전달</text>
+<rect x="62" y="410" width="212" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="78" y="439" class="node">출고</text><text x="78" y="463" class="sub">출고 처리</text>
+<rect x="294" y="410" width="212" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="310" y="439" class="node">프로모션</text><text x="310" y="463" class="sub">프로모션 처리</text>
+<rect x="526" y="410" width="212" height="71" rx="15" fill="#161b22" stroke="#30363d"/><text x="542" y="439" class="node">조회 모델</text><text x="542" y="463" class="sub">조회용 데이터 갱신</text>
+<rect x="62" y="496" width="676" height="32" rx="9" fill="#161b22"/>
+<text x="78" y="518" class="label">서비스마다 PostgreSQL 스키마를 두고 Flyway로 관리합니다.</text>
+</svg>
